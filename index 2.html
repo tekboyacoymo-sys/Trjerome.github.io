@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TR Jerome Acoymo Cagandahan — Healthcare Operations Coordinator &amp; Internal Systems Builder</title>
+  <meta name="description" content="Portfolio of TR Jerome Acoymo Cagandahan, Healthcare Operations Coordinator &amp; Internal Systems Builder based in Dapitan, Zamboanga del Norte, Philippines." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Subtle hero background pattern */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(13, 148, 136, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .dark .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+    }
+
+    /* Print-friendly resume/portfolio layout */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: auto;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt !important;
+        line-height: 1.4 !important;
+      }
+      header,
+      .no-print,
+      #mobile-menu,
+      #filter-tabs,
+      footer .back-to-top {
+        display: none !important;
+      }
+      main {
+        padding-top: 0 !important;
+      }
+      section {
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+        page-break-inside: avoid;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+        opacity: 1 !important;
+      }
+      .hero-grid {
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Monogram -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-teal-700 transition-colors">
+            TJ
+          </span>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+            TR Jerome Cagandahan
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">About</a>
+          <a href="#skills" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Experience</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle, Print, Mobile Hamburger -->
+        <div class="flex items-center gap-2">
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-300 dark:hover:border-teal-700 transition-all"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Print / Save PDF Button (Desktop) -->
+          <button
+            type="button"
+            onclick="window.print()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium shadow-sm transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 14h12v8H6z"></path>
+            </svg>
+            <span>Print / PDF</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-teal-600 transition-colors"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-950/50 hover:text-teal-700 dark:hover:text-teal-300">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-950/50 hover:text-teal-700 dark:hover:text-teal-300">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-950/50 hover:text-teal-700 dark:hover:text-teal-300">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-950/50 hover:text-teal-700 dark:hover:text-teal-300">Experience</a>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 14h12v8H6z"></path>
+        </svg>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-grid border-b border-slate-200/70 dark:border-slate-800/70 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+            Healthcare Tech &amp; Workflow Automation
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            TR Jerome Acoymo Cagandahan
+          </h1>
+
+          <p class="mt-3 text-lg sm:text-xl font-semibold text-teal-700 dark:text-teal-400">
+            Healthcare Operations Coordinator &amp; Internal Systems Builder
+          </p>
+
+          <p class="mt-2.5 inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400">
+            <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.5"></circle>
+            </svg>
+            Dapitan, Zamboanga del Norte, Philippines
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            I transform manual, high-volume clinic operations into structured, automated digital systems—combining hands-on PhilHealth/YAKAP administration with Google Workspace automation and custom web-based internal tools.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="mt-7 flex flex-wrap items-center gap-3 no-print">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm hover:shadow transition-all"
+            >
+              <span>View Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 dark:hover:border-teal-500 text-slate-800 dark:text-slate-100 text-sm font-semibold shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 14h12v8H6z"></path>
+              </svg>
+              <span>Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-1 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">About Me</h2>
+        </div>
+
+        <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+            I am an operations and administrative specialist focused on turning manual, high-volume clinic workflows into structured, automated digital systems. At <strong class="text-slate-900 dark:text-white font-semibold">Clinika Dapitan Diagnostic Center</strong>, I manage PhilHealth and YAKAP registration workflows while designing and building real-time monitoring dashboards, attendance trackers, and payroll management tools to improve team productivity and data accuracy.
+          </p>
+
+          <!-- Key Highlights Row -->
+          <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Focus Area</p>
+              <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">PhilHealth &amp; YAKAP Workflows</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Automation Stack</p>
+              <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Systems Built</p>
+              <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Dashboards, Payroll &amp; Web Portals</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills Section (2x2 Grid) -->
+    <section id="skills" class="py-12 sm:py-16 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-8 h-1 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Core Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Skill Card 1: Operations & Administration -->
+          <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-teal-300 dark:hover:border-teal-700 transition-colors">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Operations &amp; Administration</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Patient registration workflow management, PhilHealth/YAKAP member transfer processing, Health Care Institution (HCI) portal administration, Mutual Care Agreement (MCA) handling, and JuanHealth EHMS &amp; Medcurial data reconciliation.
+            </p>
+          </div>
+
+          <!-- Skill Card 2: Automation & Data Tracking -->
+          <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-teal-300 dark:hover:border-teal-700 transition-colors">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Automation &amp; Data Tracking</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Google Forms, Google Sheets (complex formulas, data validation, dynamic filtering), Google Apps Script, and web-based Microsoft Excel for automated reporting and real-time operational visibility.
+            </p>
+          </div>
+
+          <!-- Skill Card 3: Internal Tools & Web Development -->
+          <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-teal-300 dark:hover:border-teal-700 transition-colors">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Internal Tools &amp; Web Development</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Standalone HTML/CSS/JavaScript tools, full-stack portal architecture using Next.js, Prisma, and PostgreSQL, JWT authentication (<code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300">jose</code>), Zod schema validation, and Docker/Vercel deployment setups.
+            </p>
+          </div>
+
+          <!-- Skill Card 4: Documentation & Onboarding -->
+          <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-teal-300 dark:hover:border-teal-700 transition-colors">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Documentation &amp; Onboarding</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Printable summary report templates, visual process flowcharts, and step-by-step staff training guides written in both English and Tagalog to ensure smooth team adoption.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-1 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Featured Projects</h2>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div id="filter-tabs" class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition-all">
+              All
+            </button>
+            <button type="button" data-filter="automation" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition-all">
+              Automation
+            </button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition-all">
+              Full-Stack Web
+            </button>
+            <button type="button" data-filter="operations" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition-all">
+              Operations
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project 1 -->
+          <article data-category="automation" class="project-card print-card print-show-all flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">01 &bull; Dashboard</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Automation</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Real-Time Patient Registration Monitoring Dashboard <span class="text-slate-500 dark:text-slate-400 font-medium text-base">(FOR REGISTRATION)</span>
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong class="text-slate-800 dark:text-slate-100">Challenge:</strong> Daily patient registrations and transactions were previously tracked manually through Facebook Messenger, making quota monitoring and error tracking difficult.
+              </p>
+              <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Migrated daily submissions to Google Forms linked to Google Sheets (<code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Form Responses 1</code>) for real-time capture.</li>
+                <li>Used Google Apps Script and formulas to build date and profiler filters, track missing attachments and failed submissions (<code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Not registered</code>, <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Egov</code>, <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Dependent</code>), and visualize daily/monthly FPE progress bars.</li>
+                <li>Ran dry runs and created step-by-step staff onboarding tutorials for smooth adoption.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Automation</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Apps Script</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Sheets</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="fullstack" class="project-card print-card print-show-all flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">02 &bull; Web Application</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Full-Stack Web</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Clinika Dapitan Operations Portal
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong class="text-slate-800 dark:text-slate-100">Stack:</strong> Next.js, PostgreSQL, Prisma, JWT (<code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">jose</code>), Zod, Docker, Vercel.
+              </p>
+              <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Designed REST API (<code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PATCH</code>) endpoints with Zod schema validation for managing registrations and draft payroll entries.</li>
+                <li>Implemented JWT middleware authentication to secure admin-only <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">/payroll</code> routes.</li>
+                <li>Configured database seed scripts (26-day month, 13-day cutoff cycle for Joy, Angelo, and Ariel) plus CI/CD deployment files (<code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">vercel.json</code>, <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Dockerfile</code>, GitHub Actions).</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Full-Stack Web</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Next.js</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="automation" class="project-card print-card print-show-all flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">03 &bull; Internal Tool</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Automation</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                HTML Payroll &amp; Semi-Monthly Attendance System
+              </h3>
+              <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Built a standalone <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">payroll_system.html</code> management tool connected to a Google Sheets backend (<em>Clinika Payroll Database</em>).</li>
+                <li>Set up a Google Forms daily check-in system (<em>Time In</em>, <em>Break Out</em>, <em>Break In</em>, <em>Time Out</em>) feeding <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Attendance_Log</code> and <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Attendance_Summary</code> tabs.</li>
+                <li>Embedded into Google Sites for real-time semi-monthly 13-day cutoff tracking across the team.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Automation</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML/JS</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Sites</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-category="operations" class="project-card print-card print-show-all flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">04 &bull; Documentation</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Operations</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Daily Operations Reporting &amp; Workflow Standardization
+              </h3>
+              <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Designed branded, printable Daily Operations Summary Report templates tracking daily quotas, missing patient attachments, and JuanHealth total patient counts.</li>
+                <li>Created visual PhilHealth and YAKAP patient transfer and authorization flowcharts to standardize clinic procedures and reduce processing errors.</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Operations</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Templates</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Flowcharts</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section (Vertical Timeline) -->
+    <section id="experience" class="py-12 sm:py-16 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-8 h-1 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Experience</h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-teal-200 dark:border-teal-800 space-y-8">
+          <!-- Timeline Item 1 -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-teal-600 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+            <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Clinika Dapitan Diagnostic Center</h3>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 w-fit">
+                  Healthcare Operations
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-teal-700 dark:text-teal-400 mb-3">
+                Operations &amp; Administrative Coordinator
+              </p>
+              <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Oversee patient registration workflows, PhilHealth/YAKAP transfer requests, MCA processing, and JuanHealth EHMS record reconciliation.</li>
+                <li>Design, build, and maintain internal Google Workspace dashboards, attendance portals, and HTML payroll systems to streamline daily clinic operations.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+            <div class="print-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Rebisco Data Management System (RDMS / RDMS-v2)</h3>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">
+                  Data &amp; Back Office
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-teal-700 dark:text-teal-400 mb-3">
+                Booking Encoder, AR Processor &amp; Back Office OIC
+              </p>
+              <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                <li>Handled official data encoding, accounts receivable (AR) processing, and back-office operational support for sales and inventory tracking.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year">2026</span> TR Jerome Acoymo Cagandahan. All rights reserved.</p>
+      <a href="#top" class="back-to-top inline-flex items-center gap-1.5 font-medium text-teal-600 dark:text-teal-400 hover:underline">
+        <span>Back to top</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts: Theme Toggle, Mobile Menu, Project Filtering -->
+  <script>
+    (function () {
+      // Dynamic footer year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Dark / Light Mode Toggle with localStorage persistence
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      themeToggleBtn.addEventListener('click', function () {
+        const isDark = !htmlEl.classList.contains('dark');
+        applyTheme(isDark);
+        localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      });
+
+      // Mobile Hamburger Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = mobileMenu.classList.contains('hidden');
+        setMenuOpen(isOpen);
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      // Project Category Filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      const activeClasses = ['bg-teal-600', 'text-white', 'shadow-sm'];
+      const inactiveClasses = ['bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700', 'hover:border-teal-400'];
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          });
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+
+          projectCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
